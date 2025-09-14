@@ -12,10 +12,10 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
     networks:
-      - nhplus-server
+      - nh-payment-server
 
 volumes:
   postgres_data:
 
 networks:
-  nhplus-server:
+  nh-payment-server:
