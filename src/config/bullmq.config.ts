@@ -6,7 +6,7 @@ import { getRedisConfig } from './redis.config'
 export function getBullmqConfig(configService: ConfigService): QueueOptions {
 	return {
 		connection: {
-			maxRetriesPerRequest: 5,
+			maxRetriesPerRequest: null,
 			retryStrategy: times => Math.min(times * 50, 2000),
 			...getRedisConfig(configService)
 		},

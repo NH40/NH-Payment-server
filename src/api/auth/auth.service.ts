@@ -93,6 +93,8 @@ export class AuthService {
 				await this.jwtService.verifyAsync(refreshToken)
 
 			if (payload) {
+				console.log(payload)
+
 				const user = await this.prismaService.user.findUnique({
 					where: {
 						id: payload.id

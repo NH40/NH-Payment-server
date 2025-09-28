@@ -1,0 +1,14 @@
+[x] - postgres
+[x] - redis
+[x] - cron
+[] - telegram
+[x] - mailer
+[x] - docker 
+[x] - BullMq
+[x] - swagger
+[x] - log
+[x] - YooKassa
+[x] - Stripe
+[x] - crypt
+[] - Telegram Starts
+[x] - WebHooks
