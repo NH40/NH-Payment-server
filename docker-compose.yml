@@ -1,21 +1,35 @@
+version: "3.9"
+
 services:
-  db:
+  postgres:
     container_name: postgres
     image: postgres:latest
     restart: always
     environment:
       - POSTGRES_USER=${POSTGRES_USER}
       - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
-      - POSTGRES_DATABASE=${POSTGRES_DATABASE}
     ports:
       - 5433:5432
     volumes:
       - postgres_data:/var/lib/postgresql/data
     networks:
-      - nh-payment-server
+      - payment-course
+
+  redis:
+    container_name: redis
+    image: redis:5.0-alpine
+    restart: always
+    command: redis-server --requirepass 123456 --bind 0.0.0.0
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - payment-course
 
 volumes:
   postgres_data:
+  redis_data:
 
 networks:
-  nh-payment-server:
+  payment-course:
