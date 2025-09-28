@@ -7,7 +7,7 @@ export class StartCommand {
 	public async handle(@Ctx() ctx: Context) {
 		await ctx.sendMessage('Добро пожаловать в NH Payment!', {
 			...Markup.inlineKeyboard([
-				Markup.button.url('Перейти на сайт', 'http://localhost:3000')
+				Markup.button.url('Перейти на сайт', 'https://github.com/NH40')
 			])
 		})
 	}
