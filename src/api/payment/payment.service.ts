@@ -3,13 +3,19 @@ import { BillingPeriod, PaymentProvider, type User } from '@prisma/client'
 import { PrismaService } from 'src/infra/prisma/prisma.service'
 
 import { InitPaymentRequest } from './dto'
+import { CryptoService } from './providers/crypto/crypto.service'
+import { StarsService } from './providers/stars/stars.service'
+import { StripeService } from './providers/stripe/stripe.service'
 import { YoomoneyService } from './providers/yoomoney/yoomoney.service'
 
 @Injectable()
 export class PaymentService {
-	constructor(
+	public constructor(
 		private readonly prismaService: PrismaService,
-		private readonly yoomoneyService: YoomoneyService
+		private readonly yoomoneyService: YoomoneyService,
+		private readonly stripeService: StripeService,
+		private readonly cryptoService: CryptoService,
+		private readonly starsService: StarsService
 	) {}
 
 	public async getHistory(user: User) {
@@ -127,20 +133,20 @@ export class PaymentService {
 			case PaymentProvider.YOOKASSA:
 				payment = await this.yoomoneyService.create(plan, transaction)
 				break
-			// case PaymentProvider.STRIPE:
-			// 	payment = await this.stripeService.create(
-			// 		plan,
-			// 		transaction,
-			// 		user,
-			// 		billingPeriod
-			// 	)
-			// 	break
-			// case PaymentProvider.CRYPTOPAY:
-			// 	payment = await this.cryptoService.create(plan, transaction)
-			// 	break
-			// case PaymentProvider.STARS:
-			// 	payment = await this.starsService.create(plan, transaction)
-			// 	break
+			case PaymentProvider.STRIPE:
+				payment = await this.stripeService.create(
+					plan,
+					transaction,
+					user,
+					billingPeriod
+				)
+				break
+			case PaymentProvider.CRYPTOPAY:
+				payment = await this.cryptoService.create(plan, transaction)
+				break
+			case PaymentProvider.STARS:
+				payment = await this.starsService.create(plan, transaction)
+				break
 		}
 
 		await this.prismaService.transaction.update({

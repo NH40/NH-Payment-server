@@ -12,7 +12,7 @@ export function getMailerConfig(configService: ConfigService): MailerOptions {
 			}
 		},
 		defaults: {
-			from: `"TeaPlus" ${configService.getOrThrow<string>('MAIL_LOGIN')}`
+			from: `"NH Payment" ${configService.getOrThrow<string>('MAIL_LOGIN')}`
 		}
 	}
 }

@@ -15,7 +15,7 @@ import {
 import { VatCodesEnum } from 'nestjs-yookassa/dist/interfaces/receipt-details.interface'
 
 import type { PaymentWebhookResult } from '../../interfaces'
-import { YookassaWebhookDto } from '../webhook/dto'
+import { YookassaWebhookDto } from '../../webhook/dto'
 
 @Injectable()
 export class YoomoneyService {

@@ -1,6 +1,12 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger'
 import { BillingPeriod, PaymentProvider } from '@prisma/client'
-import { IsEnum, IsNotEmpty, IsString } from 'class-validator'
+import {
+	IsEnum,
+	IsNotEmpty,
+	IsOptional,
+	IsString,
+	ValidateIf
+} from 'class-validator'
 
 export class InitPaymentRequest {
 	@ApiProperty({
@@ -37,7 +43,8 @@ export class InitPaymentResponse {
 
 	@ApiPropertyOptional({
 		example: 'https://checkout.stripe.com/xyz',
-		description: 'Redirect URL for external providers (Stripe, Crypto, Stars)'
+		description:
+			'Redirect URL for external providers (Stripe, Crypto, Stars)'
 	})
 	public url?: string
 

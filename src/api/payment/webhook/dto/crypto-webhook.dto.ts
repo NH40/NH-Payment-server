@@ -1,10 +1,20 @@
+import { Type } from 'class-transformer'
 import {
+	IsArray,
 	IsBoolean,
+	IsEnum,
 	IsNumber,
 	IsNumberString,
 	IsOptional,
-	IsString
+	IsString,
+	ValidateNested
 } from 'class-validator'
+
+import {
+	AcceptedCryptoAsset,
+	Currency,
+	InvoiceStatus
+} from '../../providers/crypto/interfaces'
 
 export enum UpdateType {
 	INVOICE_PAID = 'invoice_paid'
@@ -17,8 +27,8 @@ export class CryptoPayload {
 	@IsString()
 	public hash: string
 
-	// @IsEnum(Currency)
-	// public currency_type: Currency
+	@IsEnum(Currency)
+	public currency_type: Currency
 
 	@IsString()
 	public fiat: string
@@ -32,9 +42,9 @@ export class CryptoPayload {
 	@IsNumberString()
 	public paid_amount: string
 
-	// @IsArray()
-	// @IsEnum(AcceptedCryptoAsset, { each: true })
-	// public accepted_assets: AcceptedCryptoAsset[]
+	@IsArray()
+	@IsEnum(AcceptedCryptoAsset, { each: true })
+	public accepted_assets: AcceptedCryptoAsset[]
 
 	@IsString()
 	public fee_asset: string
@@ -63,8 +73,8 @@ export class CryptoPayload {
 	@IsString()
 	public description: string
 
-	// @IsEnum(InvoiceStatus)
-	// public status: InvoiceStatus
+	@IsEnum(InvoiceStatus)
+	public status: InvoiceStatus
 
 	@IsString()
 	public created_at: string
@@ -105,17 +115,17 @@ export class CryptoPayload {
 	public paid_btn_url?: string
 }
 
-// export class CryptoWebhookDto {
-// 	@IsNumberString()
-// 	public update_id: string | number
+export class CryptoWebhookDto {
+	@IsNumberString()
+	public update_id: string | number
 
-// 	@IsEnum(UpdateType)
-// 	public update_type: UpdateType
+	@IsEnum(UpdateType)
+	public update_type: UpdateType
 
-// 	@IsString()
-// 	public request_date: string
+	@IsString()
+	public request_date: string
 
-// 	@ValidateNested()
-// 	@Type(() => CryptoPayload)
-// 	public payload: CryptoPayload
-// }
+	@ValidateNested()
+	@Type(() => CryptoPayload)
+	public payload: CryptoPayload
+}
